@@ -1,0 +1,151 @@
+@import "@fontsource/space-grotesk/500.css";
+@import "@fontsource/space-grotesk/700.css";
+@import "@fontsource/manrope/400.css";
+@import "@fontsource/manrope/500.css";
+@import "@fontsource/manrope/600.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-heading: "Space Grotesk";
+  --font-body: "Manrope";
+
+  --color-primary: #3b82f6;
+  --color-accent: #6366f1;
+  --color-cyan: #38bdf8;
+  --color-orange: #f97316;
+  --color-lime: #84cc16;
+
+  --color-background: #15233d;
+  --color-surface: #2c3e57;
+  --color-text-primary: #f8fafc;
+  --color-text-secondary: #b4c2d4;
+  --color-border: #51627c;
+
+  --color-bg: var(--color-background);
+  --color-muted: var(--color-text-secondary);
+  --color-line: var(--color-border);
+  --color-text: var(--color-text-primary);
+}
+
+* {
+  border-color: var(--color-border);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--color-background);
+  background-image:
+    radial-gradient(128% 96% at 8% -4%, rgba(59, 130, 246, 0.4) 0%, rgba(59, 130, 246, 0.11) 40%, transparent 68%),
+    radial-gradient(102% 84% at 92% 2%, rgba(99, 102, 241, 0.34) 0%, rgba(99, 102, 241, 0.1) 38%, transparent 66%),
+    radial-gradient(84% 66% at 50% 102%, rgba(56, 189, 248, 0.17) 0%, rgba(56, 189, 248, 0.05) 40%, transparent 70%),
+    linear-gradient(160deg, #102140 0%, #162b4c 34%, #1b3258 68%, #213a62 100%);
+  color: var(--color-text-primary);
+  font-family: var(--font-body), sans-serif;
+}
+
+body::before {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  content: "";
+  opacity: 0.34;
+  background-image:
+    conic-gradient(from 210deg at 80% 20%, rgba(99, 102, 241, 0.2), rgba(59, 130, 246, 0.04), rgba(56, 189, 248, 0.1), rgba(99, 102, 241, 0.2)),
+    radial-gradient(circle at 1px 1px, rgba(148, 163, 184, 0.22) 1px, transparent 0);
+  background-size: 100% 100%, 30px 30px;
+}
+
+body::after {
+  pointer-events: none;
+  position: fixed;
+  inset: auto -12% -18% auto;
+  z-index: -1;
+  width: 600px;
+  height: 600px;
+  border-radius: 999px;
+  content: "";
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.36) 0%, rgba(99, 102, 241, 0.24) 35%, rgba(59, 130, 246, 0) 72%);
+  filter: blur(28px);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading), sans-serif;
+  letter-spacing: -0.02em;
+  color: var(--color-text-primary);
+}
+
+a {
+  text-underline-offset: 0.2em;
+}
+
+::selection {
+  background-color: rgba(99, 102, 241, 0.44);
+  color: #f8fafc;
+}
+
+.brand-gradient {
+  background-image: linear-gradient(135deg, #3b82f6, #6366f1);
+}
+
+.accent-gradient {
+  background-image: linear-gradient(135deg, #1d4ed8, #3b82f6);
+}
+
+.highlight-gradient {
+  background-image: linear-gradient(135deg, #4f46e5, #6366f1);
+}
+
+.btn-primary {
+  border: 1px solid transparent;
+  color: #f8fafc;
+  background-image: linear-gradient(135deg, #3b82f6, #6366f1);
+  transition: transform 0.28s ease, box-shadow 0.28s ease, filter 0.28s ease, background-image 0.28s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px) scale(1.01);
+  filter: brightness(1.05);
+  box-shadow: 0 12px 30px rgba(59, 130, 246, 0.3), 0 0 0 1px rgba(99, 102, 241, 0.3);
+  background-image: linear-gradient(135deg, #6366f1, #3b82f6);
+}
+
+.btn-secondary {
+  border: 1px solid rgba(59, 130, 246, 0.45);
+  background: rgba(44, 62, 87, 0.76);
+  color: #f8fafc;
+  backdrop-filter: blur(6px);
+  transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+.btn-secondary:hover {
+  transform: translateY(-2px) scale(1.01);
+  border-color: #6366f1;
+  box-shadow: 0 10px 26px rgba(37, 99, 235, 0.2), 0 0 0 1px rgba(99, 102, 241, 0.25);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (max-width: 640px) {
+  body::after {
+    width: 340px;
+    height: 340px;
+  }
+}
